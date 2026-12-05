@@ -1,279 +1,340 @@
-# API REST comsumo dados externos
+# API REST de Gerenciamento de Jogadores
 
-## Descrição
-## Visão Geral
+API REST desenvolvida em Java e Spring Boot para cadastro e gerenciamento de jogadores. Cada jogador possui nome, e-mail, telefone e um codinome associado a um dos grupos disponíveis: **Vingadores** ou **Liga da Justiça**.
 
-Esta API permite o cadastro e o gerenciamento de jogadores, com suporte às operações de criação, consulta, atualização e remoção de registros. Os dados dos jogadores são armazenados em um banco de dados em memória.
+Os codinomes são consultados em fontes externas nos formatos JSON e XML, respectivamente. A aplicação não mantém uma cópia local dessas listas: consulta as fontes remotas durante o cadastro e quando é solicitada a alteração do grupo de um jogador.
 
-Os codinomes utilizados pela aplicação são obtidos a partir de duas fontes de dados remotas, disponibilizadas nos formatos **XML** e **JSON**.
+O projeto também implementa autenticação JWT, autorização com Spring Security, paginação, cache, respostas padronizadas, logs estruturados e monitoramento.
 
-> **Importante:** Os codinomes não devem ser armazenados localmente. A aplicação deve obtê-los diretamente das URLs fornecidas sempre que necessário.
+## Funcionalidades
 
+- Cadastro de jogadores com nome, e-mail, telefone e grupo.
+- Atribuição automática de codinomes disponíveis conforme o grupo selecionado.
+- Consulta de jogador por identificador.
+- Listagem paginada de jogadores.
+- Atualização dos dados cadastrais.
+- Alteração opcional do grupo e do codinome durante a atualização.
+- Remoção de jogadores.
+- Consulta de codinomes em fontes externas JSON e XML.
+- Prevenção de atribuição duplicada de codinomes dentro do mesmo grupo.
+- Autenticação JWT e controle de acesso com Spring Security.
+- Validação dos dados de entrada.
+- Respostas padronizadas para operações e erros.
+- Cache de consultas de jogadores com Caffeine.
+- Logs estruturados, eventos de negócio e métricas de desempenho.
+- Monitoramento com Spring Boot Actuator, Prometheus e Grafana.
+- Coleta e consulta de logs com Grafana Alloy e Loki.
+- Rastreamento distribuído com OpenTelemetry e Grafana Tempo.
+- Documentação interativa com OpenAPI e Swagger UI.
+- Testes automatizados com JUnit e Mockito.
 
----
+## Fontes externas de codinomes
 
-## 📝 Funcionalidades
+A aplicação consulta as seguintes fontes remotas:
 
+| Grupo | Formato | Fonte |
+| --- | --- | --- |
+| Vingadores | JSON | [Lista de codinomes dos Vingadores](https://raw.githubusercontent.com/uolhost/test-backEnd-Java/master/referencias/vingadores.json) |
+| Liga da Justiça | XML | [Lista de codinomes da Liga da Justiça](https://raw.githubusercontent.com/uolhost/test-backEnd-Java/master/referencias/liga_da_justica.xml) |
 
-* **Gerenciamento de jogadores**
+Um codinome já atribuído não é selecionado novamente para outro jogador do mesmo grupo. Se não houver codinomes disponíveis ou a fonte externa estiver indisponível, a operação de cadastro ou alteração do grupo não poderá ser concluída.
 
-    * Cadastrar, consultar, atualizar e remover jogadores (CRUD).
-    * Armazenar os seguintes dados:
+## Tecnologias
 
-        * Nome (obrigatório)
-        * E-mail (obrigatório)
-        * Telefone (opcional)
-    * Persistir os registros em um banco de dados em memória.
-    * Suportar paginação na listagem de jogadores.
+- **Linguagem:** Java 21
+- **Framework:** Spring Boot 4.1
+- **API REST:** Spring Web MVC e Bean Validation
+- **Segurança:** Spring Security e JWT (java-jwt)
+- **Persistência:** Spring Data JPA / Hibernate
+- **Banco de dados:** H2 e PostgreSQL
+- **Cache:** Spring Cache e Caffeine
+- **Mapeamento:** MapStruct
+- **Documentação:** Springdoc OpenAPI / Swagger UI
+- **Métricas:** Spring Boot Actuator, Micrometer e Prometheus
+- **Logs:** Logback e Logstash Logback Encoder
+- **Observabilidade:** Grafana, Grafana Alloy, Loki, OpenTelemetry Collector e Tempo
+- **Testes:** Spring Boot Test, JUnit e Mockito
+- **Containerização:** Docker e Docker Compose
+- **Build:** Maven
+- **Utilitários:** Lombok
 
-* **Gerenciamento de codinomes**
-
-    * Obter os codinomes exclusivamente de arquivos remotos nos formatos **XML** e **JSON**.
-    * Não armazenar codinomes localmente (arquivos, classes ou banco de dados).
-    * Garantir que um codinome seja atribuído a apenas um jogador dentro da sua lista de origem.
-
-* **Consulta de jogadores**
-
-    * Listar os jogadores com as seguintes informações:
-
-        * Nome
-        * E-mail
-        * Telefone
-        * Codinome atribuído
-        * Lista de origem do codinome (**Vingadores** ou **Liga da Justiça**).
-
-
-* **Segurança e controle de acesso**
-
-    * Autenticação via JWT.
-    * Endpoints protegidos com Spring Security e controle de acesso baseado em papéis (RBAC).
-    * Auditoria automática e rastreabilidade de operações sensíveis.
-
-* **Observabilidade e monitoramento**
-
-    * Logs estruturados em JSON.
-    * Métricas com Spring Boot Actuator.
-    * Integração com Prometheus e dashboards no Grafana.
-
-* **Arquitetura e desenvolvimento**
-
-    * Padronização das respostas da API (`success`, `data`, `errors` e `meta`).
-    * Mapeamento entre DTOs e entidades com MapStruct.
-    * Redução de código repetitivo com Lombok.
-    * Suporte aos perfis `dev`, `test` e `prod`.
-    * Configuração de CORS por ambiente.
-
-* **Qualidade e entrega**
-
-    * Testes unitários com JUnit 5 e Mockito.
-    * Documentação da API com Swagger/OpenAPI.
-    * Containerização com Docker e Docker Compose.
-
-
-
----
-
-## 🛠️ Tecnologias
-
-- Java 21 + Spring Boot
-- Spring Security + JWT
-- H2 Database
-- MapStruct
-- Lombok
-- Actuator
-- Spring Boot Actuator / Micrometer
-- Grafana
-- Prometheus
-- Logback + logstash-logback-encoder
-- Swagger / OpenAPI
-- Docker
-- Maven
-- OpenTelemetry
-- OpenTelemetry Collector
-- Grafana Alloy
-- Grafana Loki
-- Grafana Tempo
-- Docker / Docker Compose
-
-
----
-
-## 📦 Requisitos
+## Requisitos
 
 - Java 21
 - Maven
-- PostgreSQL
-- Docker(opcional)
+- Docker e Docker Compose (opcionais, para os serviços de observabilidade)
+- Acesso à internet para consultar as listas externas de codinomes
 
----
+## Como executar
 
-## ▶️ Como Executar
+### Configuração do ambiente
 
-## Executando o Projeto (Sem docker)
+O projeto utiliza variáveis de ambiente carregadas do arquivo `.env`. O arquivo `.env.example` contém os parâmetros para os perfis `dev`, `test` e `prod`.
+
+Na configuração padrão de desenvolvimento, a aplicação utiliza H2 em memória. As variáveis correspondentes são:
+
+```dotenv
+DEV_Database_url=jdbc:h2:mem:codinomesdb;DB_CLOSE_DELAY=-1
+DEV_H2Database_User=sa
+DEV_H2Database_Password=password
+```
+
+Para o perfil de produção, configure a URL, o usuário e a senha do PostgreSQL nas variáveis `PROD_Database_url`, `PROD_Postgres_User` e `PROD_Postgres_Password`.
+
+### Execução local
 
 1. Clone o repositório:
-```bash
-git https://github.com/bispobr/Java-spring-jogador.git
-```
-2. Configure o arquivo **.env** com as credenciais do seu ambiente.
-3. Execute a aplicação
 
----
+   ```bash
+   git clone https://github.com/bispobr/java-spring-jogador.git
+   ```
 
-## Executando com Docker (Opcional)
+2. Acesse a pasta do projeto:
 
-1. Gere a imagem Docker e inicie o container:
+   ```bash
+   cd java-spring-jogador
+   ```
 
-```bash
-docker compose up --build
-```
+3. Crie o arquivo `.env` com base no `.env.example` e ajuste as variáveis do perfil desejado.
 
-## Executando com Docker (Opcional- sem observabilidade)
+4. Inicie a aplicação com Maven:
 
-1. Construa o projeto
+   ```bash
+   mvn spring-boot:run
+   ```
 
+O perfil padrão é `dev`. Para selecionar outro perfil, configure a propriedade `spring.profiles.active` conforme o ambiente.
 
-2. Gere a Imagem Docker, com o Docker  instalado execute:
+### Execução dos serviços de observabilidade com Docker Compose
 
+O arquivo `docker-compose.yml` inicia os serviços de observabilidade. A aplicação Spring Boot deve ser iniciada separadamente, conforme a seção anterior.
 
-```bash
-docker build -t jogadores . 
-```
+1. Configure no arquivo `.env` as variáveis `GRAFANA_ADMIN_USER` e `GRAFANA_ADMIN_PASSWORD`.
+2. Inicie os serviços:
 
-3. Execute o Container
+   ```bash
+   docker compose up -d
+   ```
 
-```bash
-docker run -p 8080:8080 jogadores
-```
----
+3. Consulte o estado dos containers:
 
-## Acessando a API (Localmente)
+   ```bash
+   docker compose ps
+   ```
 
-- **Base URL:** http://localhost:8080
-- **Documentação (Swagger):**  http://localhost:8080/swagger-ui/index.html#/
-- **Health Check (Actuator):**  http://localhost:8080/actuator/health
-- **Grafana :**  http://localhost:3000
-- usuario: admin
-- senha: admin
-- **Prometheus :**  http://localhost:9090
-- prometheus da aplicação: http://localhost:8080/actuator/prometheus — profile dev
-- Loki: http://localhost:3100
-- Tempo: http://localhost:3200
-- OpenTelemetry Collector: localhost:4317 / localhost:4318
+4. Para encerrar os serviços:
 
----
+   ```bash
+   docker compose down
+   ```
 
-## Endpoints da API
+## Autenticação
 
-### 🔑 Autenticação
+A API disponibiliza registro e login pelo prefixo `/auth`.
 
-1. Registrar Usuário
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| `POST` | `/auth/register` | Registra um usuário para autenticação. |
+| `POST` | `/auth/login` | Autentica o usuário e retorna um token JWT. |
+
+### Registrar usuário
+
+**Requisição**
 
 ```http
 POST /auth/register
 Content-Type: application/json
 ```
 
-Body
+**Corpo**
 
-```http
+```json
 {
-  "name": "string",
-  "email": "string",
-  "password": "string",
+  "name": "Nome do usuário",
+  "email": "usuario@example.com",
+  "password": "senha",
   "role": "ROLE_ADMIN"
 }
 ```
 
----
+O campo `role` deve corresponder a um dos papéis definidos pela aplicação.
 
-1. Obter Token JWT
+### Obter token JWT
+
+**Requisição**
 
 ```http
 POST /auth/login
 Content-Type: application/json
 ```
 
-Body
+**Corpo**
+
+```json
+{
+  "email": "usuario@example.com",
+  "password": "senha"
+}
+```
+
+Utilize o token retornado no cabeçalho das requisições protegidas:
 
 ```http
-{
- "email": "string",
-  "password": "string"
-}
+Authorization: Bearer <token>
 ```
 
----
+No Swagger UI, selecione **Authorize** e informe o token JWT.
 
-1. **Usar token no Swagger**
-2. Clique em Authorize
-3. informe o token obtido
+## Endpoints de jogadores
 
----
+As operações de gerenciamento utilizam o prefixo `/jogador` e exigem autenticação.
 
-### jogador Controller
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| `POST` | `/jogador` | Cadastra um jogador e atribui um codinome disponível. |
+| `GET` | `/jogador` | Lista jogadores com paginação. |
+| `GET` | `/jogador/{id}` | Consulta um jogador pelo identificador. |
+| `PUT` | `/jogador/{id}` | Atualiza os dados de um jogador. |
+| `DELETE` | `/jogador/remover/{id}` | Remove um jogador. |
 
-#### **jogador Controller**
+### Cadastrar jogador
 
-1. **Cadastrar Jogador**
+**Requisição**
 
-```http request
-POST /jogador 
+```http
+POST /jogador
 Content-Type: application/json
+Authorization: Bearer <token>
 ```
 
-**Body**
+**Corpo**
 
-```http request
+```json
 {
-  "nome": "string",
-  "email": "string",
-  "telefone": "string",
+  "nome": "Nome do jogador",
+  "email": "jogador@example.com",
+  "telefone": "11999999999",
   "grupo": "VINGADORES"
 }
 ```
-| Parâmetro | Tipo       | Descrição                           |
-|:----------| :--------- | :---------------------------------- |
-| `nome`    | `String` |   Nome do Jogador(**Obrigatório**)
-| `email`     | `String` |   email do Jogador(**Obrigatório**) 
-| `telefone`    | `String` |   telefone do Jogador(**Obrigatório**)
-| `grupo`     | `String` |   grupo do codinome(**Obrigatório**) (VINGADORES ou LIGA_DA_JUSTICA)
 
+Campos:
 
-2. **Listar Jogadores**: Retorna a lista de jogadores com paginação
+- `nome`: nome do jogador, obrigatório.
+- `email`: endereço de e-mail válido.
+- `telefone`: telefone do jogador, obrigatório.
+- `grupo`: grupo de origem do codinome, obrigatório. Valores aceitos: `VINGADORES` ou `LIGA_DA_JUSTICA`.
 
-```http request
-GET /jogador?page=0&size=10 
+O codinome é obtido automaticamente da fonte externa correspondente ao grupo e associado ao jogador. A resposta apresenta os dados do jogador, incluindo o codinome atribuído.
+
+### Listar jogadores
+
+```http
+GET /jogador?page=0&size=10
+Authorization: Bearer <token>
 ```
 
-3. **Buscar Jogadore por id **: Retorna o jogador especificado
+Os parâmetros `page` e `size` controlam a paginação. Os valores padrão são `0` e `10`, respectivamente.
 
-```http request
+### Consultar jogador por identificador
+
+```http
 GET /jogador/{id}
+Authorization: Bearer <token>
 ```
 
+Substitua `{id}` pelo identificador do jogador.
 
-4. **Atualizar dados jogador** pode-se escolher atualizar o grupoLista
+### Atualizar jogador
 
-```http request
-PUT /jogador/4?grupoLista=false
+**Requisição**
+
+```http
+PUT /jogador/{id}?grupoLista=false
 Content-Type: application/json
+Authorization: Bearer <token>
 ```
 
-**Body:**
-```http request
+**Corpo**
+
+```json
 {
-  "nome": "string",
-  "Email": "string",
-  "telefone": "string",
+  "nome": "Nome atualizado",
+  "Email": "novo-email@example.com",
+  "telefone": "11988887777",
   "grupo": "VINGADORES"
 }
 ```
 
-4. **Remover Jogador**
+Os dados cadastrais podem ser atualizados individualmente. O parâmetro `grupoLista` controla a troca do grupo e a obtenção de um novo codinome:
 
-```http request
-DELETE /jogador/{id}
+- `false` (padrão): mantém o grupo e o codinome atuais.
+- `true`: permite aplicar o grupo informado no corpo e buscar um codinome disponível na lista correspondente.
+
+### Remover jogador
+
+```http
+DELETE /jogador/remover/{id}
+Authorization: Bearer <token>
 ```
 
+Substitua `{id}` pelo identificador do jogador que deseja remover.
 
+## Dados retornados
+
+A resposta de consulta de jogador inclui:
+
+| Campo | Descrição |
+| --- | --- |
+| `id` | Identificador do jogador. |
+| `nome` | Nome do jogador. |
+| `email` | Endereço de e-mail. |
+| `telefone` | Telefone de contato. |
+| `codinome` | Codinome atribuído a partir da lista externa. |
+| `grupo` | Grupo de origem do codinome. |
+| `createdAt` | Data e hora de criação do registro. |
+| `updatedAt` | Data e hora da última atualização. |
+
+As respostas da API seguem uma estrutura padronizada, com campos para indicar sucesso, dados, erros e metadados. As listagens incluem informações de paginação.
+
+## Documentação e monitoramento
+
+Com os serviços em execução, os endereços locais padrão são:
+
+| Serviço | URL |
+| --- | --- |
+| API | http://localhost:8080 |
+| Swagger UI | http://localhost:8080/swagger-ui/index.html |
+| Actuator Health | http://localhost:8080/actuator/health |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
+| Loki | http://localhost:3100 |
+| Tempo | http://localhost:3200 |
+| OpenTelemetry Collector (gRPC) | localhost:4317 |
+| OpenTelemetry Collector (HTTP) | localhost:4318 |
+| Métricas da aplicação (perfil dev) | http://localhost:8080/actuator/prometheus |
+
+A stack de observabilidade inclui:
+
+- **Prometheus:** coleta métricas da aplicação.
+- **Grafana:** dashboards para visualização de métricas, logs e traces.
+- **Grafana Alloy:** coleta e encaminha logs.
+- **Loki:** armazenamento e consulta de logs.
+- **OpenTelemetry Collector:** recepção e encaminhamento de telemetria.
+- **Tempo:** armazenamento e consulta de traces distribuídos.
+
+## Testes
+
+Para executar os testes automatizados:
+
+```bash
+mvn test
+```
+
+O projeto inclui testes unitários para controller e service, utilizando JUnit, Mockito e Spring Boot Test.
+
+## Estrutura do projeto
+
+O código está organizado por responsabilidades, com módulos de autenticação e jogadores. Há pacotes dedicados a controladores, DTOs, entidades, repositórios, serviços, mapeadores, configurações, respostas padronizadas, exceções e componentes de observabilidade.
+
+Na raiz também estão o arquivo Maven, configurações por perfil, variáveis de ambiente e arquivos Docker Compose e de configuração para Prometheus, Grafana, Alloy, Loki, OpenTelemetry Collector e Tempo.
