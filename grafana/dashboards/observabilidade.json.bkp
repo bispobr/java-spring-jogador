@@ -1,0 +1,809 @@
+{
+"annotations": {
+"list": [
+{
+"builtIn": 1,
+"datasource": {
+"type": "grafana",
+"uid": "-- Grafana --"
+},
+"enable": true,
+"hide": true,
+"iconColor": "rgba(0, 211, 255, 1)",
+"name": "Annotations & Alerts",
+"type": "dashboard"
+}
+]
+},
+"editable": true,
+"fiscalYearStartMonth": 0,
+"graphTooltip": 1,
+"id": null,
+"links": [],
+"panels": [
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 0
+},
+"id": 1,
+"options": {
+"reduceOptions": {
+"calcs": [
+"lastNotNull"
+],
+"fields": "",
+"values": false
+}
+},
+"targets": [
+{
+"expr": "observabilidade_autenticacoes_criadas_total",
+"legendFormat": "Autenticações",
+"refId": "A"
+}
+],
+"title": "Total de autenticações",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "ops"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 0
+},
+"id": 2,
+"targets": [
+{
+"expr": "rate(observabilidade_autenticacoes_criadas_total[5m])",
+"legendFormat": "Autenticações/s",
+"refId": "A"
+}
+],
+"title": "Taxa de autenticações",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 0
+},
+"id": 3,
+"targets": [
+{
+"expr": "rate(observabilidade_autenticacao_tempo_seconds_sum[5m]) / rate(observabilidade_autenticacao_tempo_seconds_count[5m])",
+"legendFormat": "Tempo médio",
+"refId": "A"
+}
+],
+"title": "Tempo médio de autenticação",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 8
+},
+"id": 4,
+"targets": [
+{
+"expr": "histogram_quantile(0.95, sum(rate(observabilidade_autenticacao_tempo_seconds_bucket[5m])) by (le))",
+"legendFormat": "P95",
+"refId": "A"
+}
+],
+"title": "P95 do tempo de autenticação",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 8
+},
+"id": 5,
+"targets": [
+{
+"expr": "observabilidade_usuarios_autenticacao_armazenados",
+"legendFormat": "Contas de autenticação",
+"refId": "A"
+}
+],
+"title": "Contas de autenticação armazenadas",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 8
+},
+"id": 6,
+"targets": [
+{
+"expr": "observabilidade_usuarios_criados_total",
+"legendFormat": "Clientes",
+"refId": "A"
+}
+],
+"title": "Total de clientes criados",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "ops"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 16
+},
+"id": 7,
+"targets": [
+{
+"expr": "rate(observabilidade_usuarios_criados_total[5m])",
+"legendFormat": "Clientes/s",
+"refId": "A"
+}
+],
+"title": "Taxa de criação de clientes",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 16
+},
+"id": 8,
+"targets": [
+{
+"expr": "observabilidade_usuarios_armazenados",
+"legendFormat": "Clientes",
+"refId": "A"
+}
+],
+"title": "Clientes armazenados",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 16
+},
+"id": 9,
+"targets": [
+{
+"expr": "rate(observabilidade_usuario_criacao_tempo_seconds_sum[5m]) / rate(observabilidade_usuario_criacao_tempo_seconds_count[5m])",
+"legendFormat": "Tempo médio",
+"refId": "A"
+}
+],
+"title": "Tempo médio de criação de cliente",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 24
+},
+"id": 10,
+"targets": [
+{
+"expr": "histogram_quantile(0.95, sum(rate(observabilidade_usuario_criacao_tempo_seconds_bucket[5m])) by (le))",
+"legendFormat": "P95",
+"refId": "A"
+}
+],
+"title": "P95 do tempo de criação de cliente",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 24
+},
+"id": 11,
+"targets": [
+{
+"expr": "observabilidade_transacoes_criadas_total",
+"legendFormat": "Transações",
+"refId": "A"
+}
+],
+"title": "Total de transações",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "ops"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 24
+},
+"id": 12,
+"targets": [
+{
+"expr": "rate(observabilidade_transacoes_criadas_total[5m])",
+"legendFormat": "Transações/s",
+"refId": "A"
+}
+],
+"title": "Taxa de transações",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 32
+},
+"id": 13,
+"targets": [
+{
+"expr": "rate(observabilidade_transacao_tempo_seconds_sum[5m]) / rate(observabilidade_transacao_tempo_seconds_count[5m])",
+"legendFormat": "Tempo médio",
+"refId": "A"
+}
+],
+"title": "Tempo médio de transação",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 32
+},
+"id": 14,
+"targets": [
+{
+"expr": "histogram_quantile(0.95, sum(rate(observabilidade_transacao_tempo_seconds_bucket[5m])) by (le))",
+"legendFormat": "P95",
+"refId": "A"
+}
+],
+"title": "P95 do tempo de transação",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 32
+},
+"id": 15,
+"targets": [
+{
+"expr": "observabilidade_transacoes_armazenadas",
+"legendFormat": "Transações",
+"refId": "A"
+}
+],
+"title": "Transações armazenadas",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "percent"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 40
+},
+"id": 16,
+"targets": [
+{
+"expr": "process_cpu_usage * 100",
+"legendFormat": "Processo",
+"refId": "A"
+}
+],
+"title": "CPU do processo",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "percent"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 40
+},
+"id": 17,
+"targets": [
+{
+"expr": "system_cpu_usage * 100",
+"legendFormat": "Sistema",
+"refId": "A"
+}
+],
+"title": "CPU do sistema",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "bytes"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 40
+},
+"id": 18,
+"targets": [
+{
+"expr": "jvm_memory_used_bytes{area=\"heap\"}",
+"legendFormat": "{{id}}",
+"refId": "A"
+}
+],
+"title": "Memória Heap JVM",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 48
+},
+"id": 19,
+"targets": [
+{
+"expr": "jvm_threads_live_threads",
+"legendFormat": "Threads",
+"refId": "A"
+}
+],
+"title": "Threads JVM",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 48
+},
+"id": 20,
+"targets": [
+{
+"expr": "jvm_threads_peak_threads",
+"legendFormat": "Threads",
+"refId": "A"
+}
+],
+"title": "Pico de threads JVM",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "reqps"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 48
+},
+"id": 21,
+"targets": [
+{
+"expr": "sum(rate(http_server_requests_seconds_count{status=~\"4..\"}[5m]))",
+"legendFormat": "HTTP 4xx",
+"refId": "A"
+}
+],
+"title": "Requisições HTTP 4xx",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "reqps"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 0,
+"y": 56
+},
+"id": 22,
+"targets": [
+{
+"expr": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+"legendFormat": "HTTP 5xx",
+"refId": "A"
+}
+],
+"title": "Requisições HTTP 5xx",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "bytes"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 8,
+"y": 56
+},
+"id": 23,
+"targets": [
+{
+"expr": "jvm_memory_used_bytes{area=\"nonheap\"}",
+"legendFormat": "{{id}}",
+"refId": "A"
+}
+],
+"title": "Memória Non-Heap JVM",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 8,
+"x": 16,
+"y": 56
+},
+"id": 24,
+"targets": [
+{
+"expr": "sum(rate(http_server_requests_seconds_sum[5m])) / sum(rate(http_server_requests_seconds_count[5m]))",
+"legendFormat": "Tempo médio",
+"refId": "A"
+}
+],
+"title": "Latência HTTP média",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "reqps"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 12,
+"x": 0,
+"y": 64
+},
+"id": 25,
+"targets": [
+{
+"expr": "sum by (uri) (rate(http_server_requests_seconds_count[5m]))",
+"legendFormat": "{{uri}}",
+"refId": "A"
+}
+],
+"title": "Requisições por endpoint",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "reqps"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 12,
+"x": 12,
+"y": 64
+},
+"id": 26,
+"targets": [
+{
+"expr": "sum by (status) (rate(http_server_requests_seconds_count[5m]))",
+"legendFormat": "{{status}}",
+"refId": "A"
+}
+],
+"title": "Requisições por status HTTP",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"unit": "s"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 24,
+"x": 0,
+"y": 72
+},
+"id": 27,
+"targets": [
+{
+"expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))",
+"legendFormat": "P95",
+"refId": "A"
+}
+],
+"title": "Latência HTTP P95",
+"type": "timeseries"
+}
+],
+"refresh": "10s",
+"schemaVersion": 41,
+"tags": [
+"spring-boot",
+"prometheus",
+"observabilidade"
+],
+"templating": {
+"list": []
+},
+"time": {
+"from": "now-30m",
+"to": "now"
+},
+"timepicker": {},
+"timezone": "",
+"title": "Spring Boot - Observabilidade",
+"uid": "spring-boot-observabilidade",
+"version": 7
+}
